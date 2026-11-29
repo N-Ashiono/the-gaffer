@@ -1,0 +1,8 @@
+{
+  "name": "Remix: The Gaffer",
+  "description": "A grassroots football management tool for tracking fees, kit laundry, stats, and fixtures with a gritty Sunday league aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

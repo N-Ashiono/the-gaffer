@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@variant dark (.dark &);
+
+:root {
+  --grass: #2D6A2F;
+  --mud: #5C3D1E;
+  --chalk: #F5F0E8;
+  --jersey: #1A1A2E;
+  --amber: #E8A020;
+  --red-card: #C0392B;
+  --goal: #27AE60;
+  --text: #1C1C1C;
+  
+  /* Material Design 3 inspired tints */
+  --m3-surface: #FCFAF6;
+  --m3-surface-variant: #EDE8DE;
+  --m3-primary-container: #D2E7D4;
+  --m3-on-primary-container: #102B13;
+  --m3-secondary-container: #EADDCF;
+  --m3-on-secondary-container: #2F1E10;
+  --m3-error-container: #FADBD8;
+  --m3-on-error-container: #78281F;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--chalk);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-bebas {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+/* Diagonal pitch line chalk texture */
+.chalk-pitch-texture {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(245, 240, 232, 0.05),
+    rgba(245, 240, 232, 0.05) 10px,
+    rgba(245, 240, 232, 0.15) 10px,
+    rgba(245, 240, 232, 0.15) 11px
+  );
+}
+
+/* Simple fade-in animations for smooth route changes */
+.fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Material Design 3 subtle shadows and states */
+.m3-card {
+  background-color: var(--m3-surface);
+  border: 1px solid rgba(92, 61, 30, 0.08);
+  border-radius: 24px;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(28, 28, 28, 0.06);
+  border-color: rgba(92, 61, 30, 0.18);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--chalk);
+}
+::-webkit-scrollbar-thumb {
+  background: #D3C9B9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B6A995;
+}
+
+/* Dark Mode Configuration */
+.dark {
+  --chalk: #0B0F19;
+  --text: #F1F5F9;
+  --jersey: #FFFFFF;
+  --m3-surface: #151F32;
+  --m3-surface-variant: #1E293B;
+  --m3-primary-container: #064E3B;
+  --m3-on-primary-container: #34D399;
+  --m3-secondary-container: #1E293B;
+  --m3-on-secondary-container: #CBD5E1;
+  --m3-error-container: #7F1D1D;
+  --m3-on-error-container: #FCA5A5;
+}
+
+.dark body {
+  background-color: var(--chalk);
+  color: var(--text);
+}
+
+.dark .m3-card {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .m3-card-interactive:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Scrollbar dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: var(--chalk);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Hardcoded bg-white and text color overrides for Dark Mode support */
+.dark .bg-white {
+  background-color: var(--m3-surface) !important;
+}
+
+.dark .text-slate-800,
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-slate-700 {
+  color: var(--text) !important;
+}
+
+.dark .text-slate-500,
+.dark .text-gray-500,
+.dark .text-slate-600,
+.dark .text-gray-600,
+.dark .text-slate-400,
+.dark .text-gray-400 {
+  color: #CBD5E1 !important; /* slate-300 */
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: #0F172A !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-slate-200\/60,
+.dark .border-slate-200\/40,
+.dark .border-slate-100\/50,
+.dark .border-slate-200\/50 {
+  border-color: #1E293B !important;
+}
+
+.dark input, 
+.dark select, 
+.dark textarea,
+.dark input[class*="border"],
+.dark select[class*="border"],
+.dark textarea[class*="border"] {
+  background-color: #1E293B !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #475569 !important;
+  border-color: #475569 !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/50,
+.dark .bg-emerald-100 {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+  color: #34D399 !important;
+}
+
+.dark .text-emerald-800,
+.dark .text-emerald-900,
+.dark .text-emerald-700 {
+  color: #34D399 !important;
+}
+
+.dark .bg-red-50,
+.dark .bg-red-50\/50,
+.dark .bg-red-100 {
+  background-color: rgba(127, 29, 29, 0.35) !important;
+  color: #FCA5A5 !important;
+}
+
+.dark .text-red-800,
+.dark .text-red-900,
+.dark .text-red-700 {
+  color: #FCA5A5 !important;
+}
+
+.dark .border-emerald-100,
+.dark .border-emerald-200,
+.dark .border-emerald-200\/50 {
+  border-color: rgba(52, 211, 153, 0.2) !important;
+}
+
+.dark .border-red-100,
+.dark .border-red-200,
+.dark .border-red-200\/50 {
+  border-color: rgba(252, 165, 165, 0.2) !important;
+}
+
+.dark .hover\:bg-red-100\/60:hover {
+  background-color: rgba(127, 29, 29, 0.5) !important;
+}
+
+.dark .hover\:bg-emerald-100\/60:hover {
+  background-color: rgba(6, 78, 59, 0.5) !important;
+}
+
+/* Modals & dropdown cards */
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Ensure sidebar, bottom nav, and summary bar always maintain their original dark navy & cream branding */
+#sidebar, 
+#bottom-nav, 
+#fees-summary-bar {
+  --jersey: #1A1A2E !important;
+  --chalk: #F5F0E8 !important;
+}
+
+/* Dark Mode improvements for progress bars and selected elements */
+.dark .bg-slate-200 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* WCAG AAA Contrast Accessibility Link Styles for Home Bento Cards */
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a#countdown-card-link:nth-of-type(1),
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a#top-scorer-card-link:nth-of-type(1),
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > a#fees-snapshot-link:nth-of-type(1),
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > a#laundry-reminder-link:nth-of-type(1),
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > a#recent-result-link:nth-of-type(1) {
+  color: var(--grass) !important;
+  transition: color 0.2s ease;
+}
+
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a#countdown-card-link:nth-of-type(1):hover,
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a#top-scorer-card-link:nth-of-type(1):hover,
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > a#fees-snapshot-link:nth-of-type(1):hover,
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > a#laundry-reminder-link:nth-of-type(1):hover,
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > a#recent-result-link:nth-of-type(1):hover {
+  color: #1B431D !important;
+}
+
+/* Dark mode overrides for excellent visibility (>7:1 contrast ratio against #151F32) */
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a#countdown-card-link:nth-of-type(1),
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a#top-scorer-card-link:nth-of-type(1),
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > a#fees-snapshot-link:nth-of-type(1),
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > a#laundry-reminder-link:nth-of-type(1),
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > a#recent-result-link:nth-of-type(1) {
+  color: #34D399 !important;
+}
+
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > a#countdown-card-link:nth-of-type(1):hover,
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a#top-scorer-card-link:nth-of-type(1):hover,
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3) > a#fees-snapshot-link:nth-of-type(1):hover,
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4) > a#laundry-reminder-link:nth-of-type(1):hover,
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(5) > a#recent-result-link:nth-of-type(1):hover {
+  color: #6EE7B7 !important;
+}
+
+/* WCAG AAA Contrast Accessibility Styles for targeted disabled button */
+div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1):disabled {
+  background-color: #CBD5E1 !important; /* light mode: high-contrast slate-300 */
+  color: #334155 !important; /* light mode: high-contrast slate-700 text (>4.5:1 ratio) */
+  cursor: not-allowed !important;
+}
+
+.dark div#root:nth-of-type(1) > div#app-root:nth-of-type(1) > main#main-content-layout:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1):disabled {
+  background-color: #1E293B !important; /* dark mode: slate-800 */
+  color: #CBD5E1 !important; /* dark mode: slate-300 text (>7:1 ratio against #1E293B and darker canvas) */
+  border: 1px solid #334155 !important;
+  cursor: not-allowed !important;
+}
+
+
+
